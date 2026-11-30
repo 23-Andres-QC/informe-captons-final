@@ -3932,6 +3932,38 @@ agregada:
 
 El sistema se probó en el campus de la Universidad ESAN en cuatro pruebas de campo: la primera en el patio en forma de L entre los Edificios A y B, la segunda en el comedor, la tercera en el pasillo exterior del Edificio D y la cuarta, con mucha más gente, de nuevo en el patio y en el pasillo. En ellas ayudaron estudiantes de ESAN, que recorrieron las zonas grabadas frente a las cámaras (Figura~\ref{fig:pruebas-participantes}, en el Anexo). Las capturas de pantalla de estas pruebas son de la plataforma de esas fechas, que se llamaba AeroVision y todavía estimaba el género; por eso algunas muestran ese nombre y conteos de hombres y mujeres, que se retiraron después del sistema (Sección~\ref{sec:analisis-legal}).
 
+\subsection{Línea de tiempo: prueba y error en ciclos de Scrum}
+\label{sec:linea-pruebas}
+
+Las pruebas de campo siguieron el ciclo iterativo e incremental de
+Scrum~\cite{scrumguide}. Cada sprint es una vuelta del ciclo: se planifica qué
+probar, se prueba en el campus, se revisan los errores en la revisión del
+sprint y se corrigen en el sprint siguiente, que entrega una versión mejor del
+sistema. Es la inspección y adaptación de la Scrum Guide: cada prueba dejó un
+problema y la prueba siguiente comprobó que estaba resuelto
+(Cuadro~\ref{tab:linea-pruebas}).
+
+\begin{table}[H]
+\caption{Línea de tiempo de las pruebas de campo: problema encontrado y ajuste}
+\label{tab:linea-pruebas}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|L{0.10\textwidth}|L{0.22\textwidth}|L{0.30\textwidth}|L{0.28\textwidth}|}
+\hline
+\textbf{Fecha} & \textbf{Lugar y participantes} & \textbf{Problema encontrado} & \textbf{Ajuste en el sprint siguiente} \\
+\hline
+6 oct 2026 & Patio entre los Edificios A y B; personas al azar en la universidad & La vista en vivo llegaba con retraso; el sistema estimaba el género, que la normativa de datos personales no permite (Sección~\ref{sec:analisis-legal}); un afiche con el rostro de una niña se detectaba como persona & Se retiró la estimación de género; se calibró la detección para descartar figuras que no son personas; se ajustó el procesamiento en vivo para reducir el retraso \\
+\hline
+27 oct 2026 & Comedor; alumnos de ESAN con su consentimiento & Con un movimiento brusco dos personas intercambiaban su ID, o se creaba un ID nuevo encima del anterior para la misma persona segundos después & Se ajustaron el seguimiento y la re-identificación; cada persona mantuvo el mismo ID en las dos cámaras \\
+\hline
+7 nov 2026 & Pasillo exterior del Edificio D (escenario nuevo) & La gente lejana, de 20 a 40~px de alto, cambiaba de ID a cada rato & Se agregó el paso de IDs lejanos (Algoritmo~\ref{alg:lejanos}) y el pasillo se sumó al plano \\
+\hline
+9 nov 2026 & Patio del Edificio A y pasillo del Edificio D, con mucha más gente & Prueba final: no se repitieron los errores anteriores & 149 personas seguidas en el patio y 128 en el pasillo, cada video ubicado en el plano \\
+\hline
+\end{tabular}
+\end{table}
+
 \subsection{Primera prueba: ESAN, Edificios A y B}
 
 La primera validación se realizó en el patio en forma de L entre los
@@ -5278,8 +5310,8 @@ consideró conveniente tener \textbf{6 puntos}:}
     validación en el patio de ESAN (6 de octubre de 2026), segunda en el
     comedor (27 de octubre de 2026), prueba en el pasillo del Edificio D
     (7 de noviembre de 2026), grabaciones con más personas en el patio y el
-    pasillo (9 de noviembre de 2026), avance del 63\,\% de las tareas en el
-    sprint~11 y cierre en el sprint~16. Presupuesto resumido: línea base de
+    pasillo (9 de noviembre de 2026) y cierre en el sprint~16, con las 96
+    tareas completadas al 30 de noviembre de 2026. Presupuesto resumido: línea base de
     costos de S/~19\,534, con contingencia (Sección~\ref{sec:costos}).
 
     \item \textbf{Supuestos y restricciones.} Se usan modelos preentrenados, se
@@ -5481,32 +5513,34 @@ conveniente tener \textbf{3 puntos}:}
     holgura.
 
     \item \textbf{Burndown y velocidad.} Los datos de gestión (cronograma,
-    avance y valor ganado) tienen corte el 26 de octubre, en el sprint~11,
-    que cierra el miércoles 28; las pruebas del 7 y el 9 de noviembre son
-    posteriores a ese corte. A esa fecha el panel (Figura~\ref{fig:avance})
-    registra 96 tareas: 60
-    completadas (63\,\%), 5 en curso y 31 por iniciar, con un avance promedio
-    de 65.5\,\% repartido de forma pareja entre los integrantes (entre 61\,\%
-    y 69\,\%). Quedaban 36 tareas pendientes frente a las 30 del avance ideal;
-    la velocidad media fue de 5.5 tareas por sprint frente a las 7.2 necesarias
-    para cerrar en los 5 sprints restantes.
+    avance y valor ganado) tienen corte el 30 de noviembre de 2026, en el
+    sprint~16, el último, que cierra el miércoles 2 de diciembre. A esa fecha
+    el panel (Figura~\ref{fig:avance}) registra las 96 tareas completadas
+    (100\,\%), ninguna en curso ni por iniciar, con un avance promedio de
+    100\,\%. Al corte del sprint~11 (26 de octubre) había 60 tareas
+    completadas (63\,\%) y 36 pendientes, con una velocidad media de 5.5
+    tareas por sprint; en los cinco sprints siguientes el equipo completó esas
+    36 tareas, 7.2 por sprint, la velocidad que hacía falta para cerrar a
+    tiempo. Las tareas se reparten entre Leslie (33\,\%), Quiliche, Ema y Gael
+    (17\,\% cada uno) y las reuniones de seguimiento (17\,\%).
 
-    \item \textbf{Control del cronograma.} Como hay un leve atraso, se prioriza
-    el backlog con MoSCoW (Sección~\ref{sec:alcance}) para asegurar los
-    entregables que se deben y se reasigna carga si hace falta.
+    \item \textbf{Control del cronograma.} El leve atraso del sprint~11 se
+    corrigió priorizando el backlog con MoSCoW (Sección~\ref{sec:alcance}),
+    para asegurar los entregables que se deben, y reasignando carga; el
+    proyecto cierra en los 16 sprints previstos.
 \end{enumerate}
 
 \begin{figure}[H]
     \centering
     \safeincludegraphics[width=\linewidth]{figuras/gestion/gantt.jpg}
-    \caption{Diagrama de Gantt por sprints semanales, al 26 de octubre de 2026 (sprint 11).}
+    \caption{Diagrama de Gantt por sprints semanales, al 30 de noviembre de 2026 (sprint 16).}
     \label{fig:gantt}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \safeincludegraphics[width=\linewidth]{figuras/gestion/avance-metricas.jpg}
-    \caption{Panel Scrum: estado de las tareas y avance por responsable.}
+    \caption{Panel Scrum al 30 de noviembre de 2026: estado de las 96 tareas, distribución por responsable y avance promedio de cada uno (100\,\%).}
     \label{fig:avance}
 \end{figure}
 
@@ -5557,22 +5591,24 @@ conveniente tener \textbf{3 puntos}:}
     Cloud se estima en un mes de servicio a precio de lista, unos S/~1\,250
     (Cuadro~\ref{tab:costos}).
 
-    \item \textbf{Valor ganado al sprint 11.} Valor planificado:
-    (sobre los S/~17\,758 de las actividades, sin la reserva)
-    68.75\,\% $\times$ S/~17\,758 $=$ S/~12\,209. Valor ganado:
-    65.5\,\% $\times$ S/~17\,758 $=$ S/~11\,631. Variación del cronograma:
-    $-$S/~578. Índice de desempeño del cronograma (SPI, valor ganado entre
-    valor planificado) $=$ 0.95 (0.91 si se mide solo por tareas completadas).
-    El costo real y el índice de desempeño del costo (CPI) requieren las horas
+    \item \textbf{Valor ganado al sprint 16.} Sobre los S/~17\,758 de las
+    actividades, sin la reserva, y con las 96 tareas completadas, el valor
+    ganado es igual al valor planificado: 100\,\% $\times$ S/~17\,758 $=$
+    S/~17\,758. Variación del cronograma: S/~0. Índice de desempeño del
+    cronograma (SPI, valor ganado entre valor planificado) $=$ 1.00. Al
+    sprint~11 el SPI era 0.95 (S/~11\,631 ganados frente a S/~12\,209
+    planificados) y ese atraso se recuperó en los últimos sprints. El costo
+    real y el índice de desempeño del costo (CPI) requieren las horas
     efectivamente trabajadas.
 
-    \item \textbf{Pronóstico.} Si el ritmo se mantiene, el cierre tomaría
-    $\approx$ 16.8 sprints, casi uno más de lo previsto.
+    \item \textbf{Pronóstico y cierre.} Al sprint~11 el ritmo anticipaba un
+    cierre en $\approx$ 16.8 sprints; al subir la velocidad, el proyecto
+    cerró en los 16 sprints previstos.
 \end{enumerate}
 
 \begin{table}[H]
 \centering
-\caption{Presupuesto del proyecto y valor ganado al sprint 11}
+\caption{Presupuesto del proyecto y valor ganado al sprint 16}
 \label{tab:presupuesto}
 \footnotesize
 \renewcommand{\arraystretch}{1.15}
@@ -5592,13 +5628,13 @@ Reserva de contingencia (10\,\%) & 1\,776 \\
 \hline
 \textbf{Línea base de costos} & \textbf{19\,534} \\
 \hline
-Valor planificado (68.75\,\%) & 12\,209 \\
+Valor planificado (100\,\%) & 17\,758 \\
 \hline
-Valor ganado (65.5\,\%) & 11\,631 \\
+Valor ganado (100\,\%) & 17\,758 \\
 \hline
-Variación del cronograma (SV) & $-$578 \\
+Variación del cronograma (SV) & 0 \\
 \hline
-SPI & 0.95 \\
+SPI & 1.00 \\
 \hline
 \end{tabular}
 \end{table}
@@ -6026,7 +6062,7 @@ conveniente tener \textbf{4 puntos}:}
 
     \item \textbf{Artefactos y Definición de Terminado.} Product Backlog:
     requisitos y casos de uso priorizados. Sprint Backlog: tareas del panel
-    (96 al sprint 11). Incremento: funcionalidad probada por bloque
+    (96, todas completadas al sprint 16). Incremento: funcionalidad probada por bloque
     (seguimiento local, Re-ID, mapa 2D y primera validación, Parte~III y
     plataforma, Teléfonos, Videos y Ventas).
     \textit{Terminado} significa:
@@ -6062,7 +6098,8 @@ proyecto, se consideró conveniente tener \textbf{4 puntos}:}
 
     \item \textbf{Gestión.} Diseñar la privacidad desde el inicio evitó rehacer
     el sistema después, y el seguimiento semanal detectó a tiempo el leve
-    atraso (SPI 0.95).
+    atraso del sprint~11 (SPI 0.95), que se recuperó para cerrar en el
+    sprint~16 (SPI 1.00).
 \end{enumerate}
 
 \section{Plan de negocio}
